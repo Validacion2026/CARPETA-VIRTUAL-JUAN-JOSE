@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carpeta-virtual-v5'; // <-- Cambia a v4
+const CACHE_NAME = 'carpeta-virtual-v1';
 
 const ARCHIVOS_OFFLINE = [
   './',
@@ -16,7 +16,7 @@ const ARCHIVOS_OFFLINE = [
   './ddr.pdf'
 ];
 
-// Al instalar, fuerza a tomar el control inmediatamente
+// Al instalar, toma el control de inmediato
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
@@ -30,7 +30,7 @@ self.addEventListener('install', event => {
   );
 });
 
-// Al activar, borra versiones viejas y reclama clientes
+// Al activar, borra cualquier memoria vieja
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => {
@@ -43,14 +43,14 @@ self.addEventListener('activate', event => {
   );
 });
 
-// NETWORK FIRST
+// NETWORK FIRST SIN CACHÉ HTTP Y CON SOPORTE OFFLINE PARA ?v=1
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
     return;
   }
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then(response => {
         if (response && response.status === 200) {
           const responseClone = response.clone();
@@ -60,7 +60,6 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
-
