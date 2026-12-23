@@ -1,4 +1,4 @@
-const CACHE_NAME = 'carpeta-virtual-v1';
+const CACHE_NAME = 'carpeta-virtual-v3';
 
 const ARCHIVOS_OFFLINE = [
   './',
@@ -7,7 +7,13 @@ const ARCHIVOS_OFFLINE = [
   './fondo-carnet.png',
   './cedula.jpg',
   './pasaporte.jpg',
+  // Vouchers
   './vouchers.pdf',
+  './vouchers_activacion.pdf',
+  './vouchers_qfs.pdf',
+  './vouchers_salvando_vidas.pdf',
+  './vouchers_arita_la_plebeya.pdf',
+  // Contratos y Documentos
   './contrarecibos.pdf',
   './contratos.pdf',
   './nda.pdf',
